@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan de Proyecto: Praxis </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="logopraxis-Photoroom.png" type="image/jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+        }
+        .stage-card, .sprint-header, .story-card, header {
+            border-radius: 0.75rem; /* rounded-xl */
+            border: 1px solid #e2e8f0; /* slate-200 */
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+        }
+        .sprint-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out;
+        }
+        .sprint-header.active + .sprint-content {
+            max-height: 5000px; /* A large enough value */
+        }
+        .chevron {
+            transition: transform 0.3s ease-in-out;
+        }
+        .sprint-header.active .chevron {
+            transform: rotate(90deg);
+        }
+        .hu-badge {
+            background-color: #e0f2fe; /* sky-100 */
+            color: #0c4a6e; /* sky-900 */
+            font-weight: 600;
+        }
+        .epic-badge {
+            background-color: #dcfce7; /* green-100 */
+            color: #166534; /* green-800 */
+            font-weight: 500;
+        }
+        .gantt-bar {
+            position: absolute;
+            height: 100%;
+            opacity: 0.8;
+            border-radius: 0.375rem;
+            transition: all 0.3s ease;
+        }
+        .gantt-bar:hover {
+            opacity: 1;
+            transform: scaleY(1.1);
+        }
+    </style>
+</head>
+<body class="antialiased text-slate-800 p-4 sm:p-6 lg:p-8">
+    <div class="max-w-7xl mx-auto">
+        <!-- Header -->
+        <header class="bg-white p-6 mb-8">
+            <div class="flex flex-col md:flex-row justify-between items-start">
+                <div>
+                    <h1 class="text-4xl font-extrabold text-slate-900"> <img src="logopraxis-Photoroom(1).png" alt="Logo Praxis" class="h-10 w-10 inline-block">Proyecto Praxis
+                        
+                    </h1>
+                    <p class="mt-1 text-lg text-slate-500">Cronograma de Desarrollo e Hitos Clave</p>
+                </div>
+                <div class="mt-4 md:mt-0 flex items-center gap-4">
+                    <span class="inline-flex items-center rounded-md bg-blue-100 px-3 py-1 text-sm font-medium text-blue-700">Estado: Planificación</span>
+                </div>
+            </div>
+             <!--  -->
+            <div class="border-t border-slate-200 mt-6 pt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
+                <div class="flex items-start space-x-3 p-4 bg-slate-50 rounded-lg">
+                    <svg class="w-8 h-8 text-blue-600 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0h18M-4.5 12.75h1.5M19.5 12.75h1.5" /></svg>
+                    <div>
+                        <h3 class="font-semibold text-slate-700">Fechas Clave</h3>
+                        <p class="text-slate-500">22/09/2025 - 30/06/2026</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-3 p-4 bg-slate-50 rounded-lg">
+                    <svg class="w-8 h-8 text-blue-600 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    <div>
+                        <h3 class="font-semibold text-slate-700">Duración Total Estimada</h3>
+                        <p class="text-slate-500">32 - 35 semanas</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-3 p-4 bg-slate-50 rounded-lg">
+                     <svg class="w-8 h-8 text-blue-600 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    <div>
+                        <h3 class="font-semibold text-slate-700">Entregables</h3>
+                        <p class="text-slate-500">Entregas mensuales al final de cada mes</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-3 p-4 bg-slate-50 rounded-lg">
+                    <svg class="w-8 h-8 text-blue-600 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" /></svg>
+                    <div>
+                        <h3 class="font-semibold text-slate-700">Material</h3>
+                        <p class="text-slate-500">Solicitud con 3 sem. de antelación</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Timeline -->
+        <div class="stage-card bg-white p-6 mb-8">
+            <h2 class="text-2xl font-bold text-slate-800 mb-4">Cronograma Visual del Proyecto</h2>
+            <div class="relative w-full h-12 bg-slate-100 rounded-lg">
+                <!-- Total duration is approx 3+26+2+1 = 32 weeks -->
+                <div class="gantt-bar bg-amber-500" style="left: 0%; width: 9.375%;" title="Planificación (3 sem)"></div>
+                <div class="gantt-bar bg-sky-500" style="left: 9.375%; width: 81.25%;" title="Producción (26 sem)"></div>
+                <div class="gantt-bar bg-indigo-500" style="left: 90.625%; width: 6.25%;" title="Testeo (2 sem)"></div>
+                <div class="gantt-bar bg-emerald-500" style="left: 96.875%; width: 3.125%;" title="Validación (1 sem)"></div>
+            </div>
+            <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-600">
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-amber-500"></span>Planificación</div>
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-sky-500"></span>Producción</div>
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-indigo-500"></span>Testeo</div>
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-emerald-500"></span>Validación</div>
+            </div>
+        </div>
+
+        <!-- Project Stages -->
+        <main class="space-y-8">
+            <!-- Etapa 1: Planificación -->
+            <div class="stage-card bg-white p-6">
+                <div class="flex items-center gap-4">
+                    <div class="bg-amber-100 p-3 rounded-lg"><svg class="w-8 h-8 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503-6.734l-3.181 3.182m0 0l-3.181 3.182m3.181-3.182l3.181 3.182M3 12a9 9 0 1118 0 9 9 0 01-18 0z" /></svg></div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-800">Etapa 1: Planificación</h2>
+                        <p class="font-semibold text-amber-700 mt-1">Duración: 3 semanas</p>
+                    </div>
+                </div>
+                <div class="mt-4 grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200"><h3 class="font-semibold text-slate-700">Entorno</h3><p class="text-sm text-slate-500 mt-1">Configuración de ambientes de desarrollo, staging y producción.</p></div>
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200"><h3 class="font-semibold text-slate-700">Versionado (Git)</h3><p class="text-sm text-slate-500 mt-1">Estrategia de ramas, políticas de commits y configuración de repositorios.</p></div>
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200"><h3 class="font-semibold text-slate-700">Arquitectura</h3><p class="text-sm text-slate-500 mt-1">Definición de la arquitectura de software, servicios y base de datos.</p></div>
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200"><h3 class="font-semibold text-slate-700">Planificación Scrum</h3><p class="text-sm text-slate-500 mt-1">Afinamiento del backlog, definición de épicas y ceremonias.</p></div>
+                </div>
+            </div>
+
+            <!-- Etapa 2: Producción -->
+            <div class="stage-card bg-white p-6">
+                 <div class="flex items-center gap-4">
+                    <div class="bg-sky-100 p-3 rounded-lg"><svg class="w-8 h-8 text-sky-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h6.75M9 11.25h6.75M9 15.75h6.75M5.25 6h.008v.008H5.25V6zm0 4.5h.008v.008H5.25v-4.5zm0 4.5h.008v.008H5.25v-4.5z" /></svg></div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-800">Etapa 2: Producción</h2>
+                        <p class="font-semibold text-sky-700 mt-1">Duración: 26 semanas</p>
+                    </div>
+                </div>
+                <p class="text-sm text-slate-500 mt-2">Desarrollo iterativo basado en 8 Sprints de 3 semanas cada uno, con 2 días dedicados al feedback y la planificación para el siguiente ciclo.</p>
+                <div class="mt-4 space-y-4">
+                    <div id="sprints-container"></div>
+                </div>
+            </div>
+
+            <!-- Etapa 3: Testeo -->
+            <div class="stage-card bg-white p-6">
+                <div class="flex items-center gap-4">
+                     
+                    <div class="bg-slate-100 p-3 rounded-lg"><svg class="w-8 h-8 text-slate-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-4.663M3.75 12.375c0-1.036.26-2.001.722-2.848M3.75 12.375c0 .343.02.677.062 1.006M18.375 12.375c0-1.036-.26-2.001-.722-2.848M18.375 12.375c0 .343-.02.677-.062 1.006m0 0a4.505 4.505 0 01-3.626 1.513c-1.332 0-2.553-.556-3.417-1.423m3.417-1.423a4.5 4.5 0 00-3.417-1.423c-1.332 0-2.553.556-3.417 1.423m0 0c-.863.867-1.423 2.085-1.423 3.417a4.5 4.5 0 001.423 3.417m6.834-6.834c.863.867 1.423 2.085 1.423 3.417a4.5 4.5 0 01-1.423 3.417M12 12.375a3.375 3.375 0 100-6.75 3.375 3.375 0 000 6.75z" /></svg></div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-800">Equipo y Roles Clave</h2>
+                        <p class="font-semibold text-slate-600 mt-1">Responsables del éxito del proyecto.</p>
+                    </div>
+                </div>
+                 <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200"><h3 class="font-semibold text-slate-700">Product Owner</h3><p class="text-sm text-slate-500 mt-1">Neals Marek</p></div>
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200"><h3 class="font-semibold text-slate-700">Scrum Master</h3><p class="text-sm text-slate-500 mt-1">Jaime Rodriguez</p></div>
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200"><h3 class="font-semibold text-slate-700">Backend Lead Developer</h3><p class="text-sm text-slate-500 mt-1">Luis Gutierrez<br>Jaime Rodriguez </p></div>
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200"><h3 class="font-semibold text-slate-700">Frontend Lead Developer</h3><p class="text-sm text-slate-500 mt-1">Yefferson Zuñiga<br>Neals Marek Paye Aguilar</p></div>
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200"><h3 class="font-semibold text-slate-700">QA</h3><p class="text-sm text-slate-500 mt-1">Neals Marek<br>Luis Gutierrez</p></div>
+                </div>
+            </div>
+           
+        </main>
+
+        <footer class="text-center mt-12 text-sm text-slate-400">
+            <p>Documento de Planificación del Proyecto Praxis. Generado el 03/10/2025.</p>
+        </footer>
+    </div>
+
+    <script>
+        const sprintIcons = [
+            '<svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12a7.5 7.5 0 0015 0m-15 0a7.5 7.5 0 1115 0m-15 0H3m16.5 0H21m-1.5 0H12m-8.457 3.977l1.414-1.414M6.343 6.343l1.414 1.414m1.5-3.031a2.25 2.25 0 013.182 0l2.121 2.121a2.25 2.25 0 010 3.182L12 18.375l-4.096-4.096a2.25 2.25 0 010-3.182l2.121-2.121a2.25 2.25 0 013.182 0z" /></svg>', // Setup
+            '<svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" /></svg>', // Auth
+            '<svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0h18M-4.5 12.75h1.5M19.5 12.75h1.5" /></svg>', // Schedules
+            '<svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0011.667 0l3.181-3.183m-4.991-2.492v4.992m0 0h-4.992m4.992 0l-3.181-3.183a8.25 8.25 0 00-11.667 0l-3.181 3.183" /></svg>', // Changes
+            '<svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m3.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.76 9.76 0 01-2.53-.388m-5.168-4.28a1.125 1.125 0 011.125-1.125h2.25a1.125 1.125 0 011.125 1.125v.006a1.125 1.125 0 01-1.125 1.125H5.25a1.125 1.125 0 01-1.125-1.125v-.006z" /></svg>', // Chat
+            '<svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" /></svg>', // Exams
+            '<svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m-7.14 2.72a3 3 0 01-4.682-2.72 9.094 9.094 0 013.741.479m-.479-2.72a9.094 9.094 0 00-3.741-.479 3 3 0 004.682 2.72m7.14-2.72a3 3 0 014.682 2.72 9.094 9.094 0 01-3.741-.479m.479-2.72a9.094 9.094 0 003.741.479 3 3 0 01-4.682-2.72M12 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>', // Students/Feedback
+            '<svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h6m-3-3.75l-3.75-3.75M17.25 19.5l-3.75-3.75m0 0l3.75-3.75M13.5 15.75l3.75 3.75" /></svg>'  // Payments
+        ];
+
+        // Data and script remain the same as they are functional
+        const sprintsData = [
+            {
+                title: "Sprint 0: Setup",
+                epics: [
+                    {
+                        name: "Infraestructura",
+                        stories: [
+                            { id: "HU-X16", title: "Setup inicial CI/CD", desc: "Como dev quiero tener repos y pipeline configurados para poder desplegar a staging.", ac: ["Repositorios creados y conectados.", "Pipeline con build/test/deploy.", "Configuración staging/prod en .env."], dur: "2 días", peso: "2", sub: "[BACK] Configuración CI/CD; [BACK] Variables de entorno; [QA] Build exitoso." },
+                            { id: "HU-X17", title: "Mock API y OpenAPI", desc: "Como equipo quiero tener contratos API definidos para avanzar en paralelo en front/back.", ac: ["Endpoints principales (auth, schedules, students, teachers) definidos.", "Mock server en local/staging disponible."], dur: "2 días", peso: "2", sub: "[API] OpenAPI docs; [BACK] Mock server; [QA] Validar endpoints básicos." },
+                            { id: "HU-X18", title: "Pruebas básicas y QA setup", desc: "Como equipo quiero tener base de pruebas para validar desde el inicio.", ac: ["Unit test corren en CI.", "E2E framework inicial configurado."], dur: "1 día", peso: "1", sub: "[QA] Config Cypress/Playwright; [BACK] Setup Jest/Pytest; [CI] Integrar en pipeline." },
+                        ]
+                    }
+                ]
+            },
+            {
+                title: "Sprint 1: Autenticación y Registro",
+                epics: [
+                    { name: "Infraestructura y Seguridad", stories: [{ id: "HU-X1", title: "Autenticación unificada (login/OTP)", desc: "Como usuario quiero iniciar sesión y registrarme de forma segura para acceder a la plataforma.", ac: ["login email+password; devuelve JWT/refresh;", "validación de credenciales;", "endpoints /auth/*."], dur: "5 días", peso: "4", sub: "[UI] Pantallas login/registro; [API] Endpoints; [BACK] Middleware JWT; [QA] Casos login válido/inválido."}] },
+                    { name: "Gestión Estudiantes", stories: [
+                        { id: "HU-S1", title: "Registro estudiante", desc: "Como estudiante quiero registrarme con mis datos básicos para crear perfil.", ac: ["campos obligatorios;", "no DNIs duplicados;", "rol student asignado."], dur: "3 días", peso: "2", sub: "[UI] Formulario; [API] POST /students; [BACK] Validación duplicados; [QA]." },
+                        { id: "HU-S2", title: "Control parental menores", desc: "Como menor quiero validar edad y apoderado para poder usar la app.", ac: ["si <18 exige apoderado;", "API parental valida antes;", "guardar vínculo."], dur: "6 días", peso: "5", sub: "[UI] Flujo con apoderado; [API] Integración; [BACK] Validación edad; [QA] Casos." }
+                    ]},
+                    { name: "Gestión Tutores", stories: [{ id: "HU-T1", title: "Registro tutor postulante", desc: "Como tutor quiero registrarme como postulante con mis datos y documentos.", ac: ["adjuntar CV/antecedentes;", "validar campos;", "rol teacher_applicant asignado."], dur: "4 días", peso: "3", sub: "[UI] Formulario; [API] POST /teachers; [BACK] Validación docs; [QA]." }] }
+                ]
+            },
+            {
+                title: "Sprint 2: Gestión de Horarios",
+                epics: [
+                    { name: "Gestión de Horarios", stories: [
+                        { id: "HU-A1", title: "Crear/editar horario sin conflictos", desc: "Como admin quiero asignar y editar horarios evitando solapamientos y duración <90 min.", ac: ["no <90 min;", "no solapamientos;", "editable diario."], dur: "7 días", peso: "4", sub: "[UI] Formulario+calendario; [API] POST/PUT /schedules; [BACK] Regla conflictos; [DB] Constraints; [QA]." },
+                        { id: "HU-S4", title: "Ver horario estudiante", desc: "Como estudiante quiero ver mi horario en calendario/lista.", ac: ["muestra clases confirmadas;", "se actualiza si hay cambios."], dur: "3 días", peso: "2", sub: "[UI] Vista calendario; [API] GET /schedules?studentId; [QA]." },
+                        { id: "HU-T5", title: "Ver horario tutor", desc: "Como tutor quiero ver mi horario asignado.", ac: ["muestra clases asignadas con datos."], dur: "3 días", peso: "2", sub: "[UI] Vista calendario; [API] GET /schedules?teacherId; [QA]." }
+                    ]}
+                ]
+            },
+            {
+                title: "Sprint 3: Cambios y Cancelaciones",
+                epics: [
+                    { name: "Gestión de Horarios", stories: [
+                        { id: "HU-A2", title: "Flujo cambios/cancelaciones 48h", desc: "Como admin quiero aprobar/rechazar solicitudes de cambios de horario con 48h de anticipación.", ac: ["solicita con >=48h;", "admin aprueba/rechaza;", "guarda motivo."], dur: "5 días", peso: "4", sub: "[UI] Modal solicitud; [API] PATCH /schedules; [BACK] Regla 48h; [QA]." },
+                        { id: "HU-S5", title: "Cancelación estudiante", desc: "Como estudiante quiero solicitar cancelación con motivo.", ac: ["solo si >=48h;", "feedback al admin."], dur: "3 días", peso: "3", sub: "[UI] Botón cancelar; [API] PATCH /student-schedules; [QA]." },
+                        { id: "HU-S6", title: "Penalización tardía", desc: "Como estudiante quiero pagar multa si cancelo tarde.", ac: ["si <48h aplica multa;", "integrar pasarela;", "registrar pago."], dur: "5 días", peso: "4", sub: "[BACK] Cálculo multa; [API] Integración pasarela (mock); [QA]." },
+                        { id: "HU-T6", title: "Cancelación tutor", desc: "Como tutor quiero cancelar clase con motivo (>=48h).", ac: ["se guarda motivo;", "llega a admin."], dur: "3 días", peso: "3", sub: "[UI] Botón cancelar; [API] PATCH /teacher-schedules; [QA]." }
+                    ]}
+                ]
+            },
+            {
+                title: "Sprint 4: Chat y Comunicación",
+                epics: [
+                    { name: "Comunicación", stories: [
+                        { id: "HU-S9", title: "Chat estudiante", desc: "Como estudiante quiero chatear con mi tutor para resolver dudas.", ac: ["mensajes 1:1;", "historial persistente."], dur: "4 días", peso: "3", sub: "[UI] Pantalla chat; [API] POST/GET /messages; [BACK] Servicio mensajería; [QA]." },
+                        { id: "HU-T7", title: "Chat tutor", desc: "Como tutor quiero recibir mensajes de mis estudiantes.", ac: ["bandeja entrada;", "respuestas."], dur: "3 días", peso: "3", sub: "[UI] Bandeja; [API] GET /messages?teacherId; [QA]." },
+                        { id: "HU-A8", title: "Moderación admin", desc: "Como admin quiero revisar y moderar chats (sobre todo de menores).", ac: ["panel con flags;", "bloquear usuario;", "exportar logs."], dur: "5 días", peso: "4", sub: "[UI] Vista admin; [API] GET /chats; [BACK] Flags; [QA]." },
+                        { id: "HU-X8", title: "Servicio de mensajería (infra)", desc: "Como equipo quiero un servicio robusto de chat en tiempo real.", ac: ["colas/eventos;", "escalable;", "rate limit."], dur: "6 días", peso: "5", sub: "[BACK] Broker/eventos; [QA] Pruebas carga." }
+                    ]}
+                ]
+            },
+            {
+                title: "Sprint 5: Exámenes y Roles de Tutor",
+                epics: [
+                    { name: "Exámenes", stories: [
+                        { id: "HU-A9", title: "CRUD exámenes", desc: "Como admin quiero crear/editar/borrar exámenes.", ac: ["CRUD completo;", "visible solo admin."], dur: "3 días", peso: "3", sub: "[UI] Tabla exámenes; [API] CRUD /exams; [QA]." },
+                        { id: "HU-A10", title: "Habilitar examen a tutor", desc: "Como admin quiero habilitar exámenes a postulantes.", ac: ["botón habilitar;", "control intentos/tiempo."], dur: "4 días", peso: "4", sub: "[UI] Botón habilitar; [API] PATCH /exams/{id}/enable; [BACK]; [QA]." },
+                        { id: "HU-T3", title: "Rendir examen", desc: "Como tutor quiero rendir examen en la app.", ac: ["pantalla examen;", "envío resultado;", "solo admin lo ve."], dur: "5 días", peso: "4", sub: "[UI] Pantalla examen; [API] POST /exam-results; [BACK] Guardado; [QA]." },
+                        { id: "HU-T4", title: "Cambio rol aprobados", desc: "Como admin quiero cambiar tutor postulante → practicante al aprobar examen.", ac: ["rol cambia automáticamente;", "nuevos permisos habilitados."], dur: "3 días", peso: "3", sub: "[BACK] Update rol; [API] PATCH /teachers/{id}/role; [QA]." }
+                    ]}
+                ]
+            },
+            {
+                title: "Sprint 6: Alumnos y Feedback",
+                epics: [
+                    { name: "Gestión de Alumnos", stories: [
+                        { id: "HU-A16", title: "Tabla alumnos admin", desc: "Como admin quiero ver alumnos en tabla.", ac: ["lista alumnos;", "filtros básicos."], dur: "2 días", peso: "2", sub: "[UI] Vista tabla; [API] GET /students; [QA]." },
+                        { id: "HU-A17", title: "Asignación alumnos a tutorías", desc: "Como admin quiero asignar alumnos a tutores.", ac: ["formulario;", "persistencia asignación."], dur: "3 días", peso: "3", sub: "[UI] Formulario; [API] POST /assignments; [QA]." },
+                        { id: "HU-T10", title: "Seguimiento alumnos tutor", desc: "Como tutor quiero registrar materias impartidas a cada alumno.", ac: ["formulario editable;", "validación campos;", "persistencia."], dur: "5 días", peso: "4", sub: "[UI] Formulario; [API] PATCH /tracking; [QA]." }
+                    ]},
+                    { name: "Feedback", stories: [
+                        { id: "HU-A15", title: "Buzón y libro de reclamaciones", desc: "Como admin quiero recibir sugerencias y reclamos por ley.", ac: ["formulario + exportación PDF."], dur: "4 días", peso: "3", sub: "[UI] Formulario; [API] POST /feedback; [QA]." },
+                        { id: "HU-S11", title: "Sugerencias estudiante", desc: "Como estudiante quiero enviar sugerencias al admin.", dur: "2 días", peso: "2", sub: "[UI] Formulario; [API] POST /feedback; [QA]." },
+                        { id: "HU-T11", title: "Sugerencias tutor", desc: "Como tutor quiero enviar sugerencias al admin.", dur: "1 día", peso: "1", sub: "[UI] Input simple; [API] POST /feedback; [QA]." }
+                    ]}
+                ]
+            },
+            {
+                title: "Sprint 7: Pagos, Dashboard y Legal",
+                epics: [
+                    { name: "Pagos y Reportes", stories: [
+                        { id: "HU-A12", title: "Costos y flujo de caja", desc: "Como admin quiero asignar costos fijos/variables y ver flujo de caja.", dur: "5 días", peso: "4", sub: "[UI] Formulario costos; [BACK] Cálculo flujo; [API]; [QA]." },
+                        { id: "HU-A13", title: "Dashboard + reportes PDF", desc: "Como admin quiero ver dashboard con balance mensual y exportar PDF.", dur: "6 días", peso: "5", sub: "[UI] Dashboard; [BACK] KPIs; [API]; [QA]; [PDF] Exportación." },
+                        { id: "HU-A14", title: "Boletas de pago", desc: "Como admin quiero generar boletas PDF simples para tutores.", dur: "5 días", peso: "4", sub: "[UI] Vista boleta; [BACK] Generación PDF; [API]; [QA]." },
+                        { id: "HU-X5", title: "Pasarela pagos real", desc: "Como estudiante quiero pagar penalizaciones y catálogo vía pasarela.", dur: "6 días", peso: "5", sub: "[BACK] Integración pasarela; [API] Webhooks; [QA]." },
+                        { id: "HU-X11", title: "Generación de PDF general", desc: "Como sistema quiero generar PDFs para boletas/reportes/reclamos.", dur: "5 días", peso: "4", sub: "[BACK] Servicio PDF; [API]; [QA]." }
+                    ]},
+                    { name: "Legal y Compliance", stories: [
+                        { id: "HU-X3", title: "Protección menores (consentimiento)", desc: "Como sistema debo guardar consentimiento del apoderado en registros.", dur: "4 días", peso: "4", sub: "[UI] Checkbox consent; [BACK] Guardado legal; [QA]." },
+                        { id: "HU-X12", title: "Libro de reclamaciones compliant", desc: "Como admin quiero cumplir con normativa y recibir reclamos formales.", dur: "4 días", peso: "3", sub: "[UI] Formulario legal; [API]; [BACK] Exportación; [QA]." },
+                        { id: "HU-X13", title: "Privacidad/TyC", desc: "Como sistema debo registrar aceptación de términos.", dur: "3 días", peso: "3", sub: "[UI] Modal TyC; [BACK] Registro aceptación; [QA]." }
+                    ]}
+                ]
+            }
+        ];
+
+        const container = document.getElementById('sprints-container');
+
+        sprintsData.forEach((sprint, index) => {
+            const sprintDiv = document.createElement('div');
+            sprintDiv.className = "sprint-card-wrapper bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden transition-all duration-300 hover:shadow-lg";
+            
+            let storiesHtml = '';
+            let totalStories = 0;
+            sprint.epics.forEach(epic => {
+                totalStories += epic.stories.length;
+                storiesHtml += `<h4 class="text-md font-semibold text-slate-700 my-4"><span class="epic-badge px-3 py-1 rounded-full">${epic.name}</span></h4>`;
+                epic.stories.forEach(story => {
+                    storiesHtml += `
+                        <div class="story-card bg-white p-4 border border-slate-200 mb-3 hover:border-blue-400 transition-colors">
+                            <p class="font-semibold text-slate-800"><span class="hu-badge px-2 py-1 rounded-md text-sm">${story.id}</span> ${story.title}</p>
+                            <p class="text-sm text-slate-600 mt-2"><em>${story.desc}</em></p>
+                            ${story.ac ? `
+                            <div class="mt-3">
+                                <p class="text-sm font-semibold text-slate-700">Criterios de Aceptación:</p>
+                                <ul class="list-disc list-inside text-sm text-slate-500 mt-1 space-y-1">
+                                    ${story.ac.map(item => `<li>${item}</li>`).join('')}
+                                </ul>
+                            </div>` : ''}
+                            <div class="mt-3 border-t border-slate-200 pt-3 flex flex-wrap gap-x-6 gap-y-2 text-xs text-slate-600">
+                                ${story.dur ? `<p><strong class="text-slate-700">Duración:</strong> ${story.dur}</p>` : ''}
+                                ${story.peso ? `<p><strong class="text-slate-700">Peso:</strong> ${story.peso}</p>` : ''}
+                                ${story.sub ? `<p class="w-full"><strong class="text-slate-700">Subtareas:</strong> ${story.sub}</p>` : ''}
+                            </div>
+                        </div>
+                    `;
+                });
+            });
+
+            sprintDiv.innerHTML = `
+                <div class="sprint-header bg-white hover:bg-slate-50 cursor-pointer p-4 flex justify-between items-center transition-colors duration-200">
+                     <div class="flex items-center gap-4">
+                        <span class="sprint-icon bg-sky-100 text-sky-600 p-3 rounded-lg">
+                            ${sprintIcons[index] || sprintIcons[0]}
+                        </span>
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800">${sprint.title}</h3>
+                            <div class="flex items-center gap-3 text-xs text-slate-500 mt-1">
+                                <span><strong>${sprint.epics.length}</strong> Épicas</span>
+                                <span class="text-slate-300">•</span>
+                                <span><strong>${totalStories}</strong> Historias</span>
+                            </div>
+                        </div>
+                    </div>
+                    <svg class="w-6 h-6 text-slate-500 chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                </div>
+                <div class="sprint-content bg-slate-50 p-4 border-t border-slate-200">
+                    ${storiesHtml}
+                </div>
+            `;
+            container.appendChild(sprintDiv);
+        });
+
+        document.querySelectorAll('.sprint-header').forEach(header => {
+            header.addEventListener('click', () => {
+                header.classList.toggle('active');
+                const content = header.nextElementSibling;
+                if (content.style.maxHeight){
+                    content.style.maxHeight = null;
+                } else {
+                    content.style.maxHeight = content.scrollHeight + "px";
+                }
+            });
+        });
+    </script>
+</body>
+</html>
